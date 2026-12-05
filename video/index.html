@@ -140,12 +140,23 @@
   document.getElementById("direkt").href = "https://player.mediadelivery.net/play/" + LIB + "/" + v.g;
   document.getElementById("cta").href = "https://calendly.com/jonathan-kaiser-yavu/zweitgesprach-klon" +
     "?utm_source=video&utm_medium=email&utm_campaign=" + encodeURIComponent(camp) + "&utm_content=" + encodeURIComponent(slug);
+  // k=studio: für Studios mit Lizenz (Profil-Kampagne) – Login statt Lizenzgespräch
+  var fuerStudio = q.get("k") === "studio";
+  if (fuerStudio) {
+    document.querySelector(".box p").textContent = "Ihr Studio im Studiofinder: einloggen, Profil ergänzen – ab 80 % " +
+      "schalten wir Ihr Marketingpaket mit persönlichen Werbemitteln frei.";
+    var cta = document.getElementById("cta");
+    cta.textContent = "Zum Studio-Login";
+    cta.href = "https://hyaluron-ohne-nadel.de/studio/login";
+    document.querySelector(".cta-note").innerHTML = 'Passwort vergessen? <a href="https://hyaluron-ohne-nadel.de/studio/forgot-password" ' +
+      'style="color:#F5E2A0;">Hier neu setzen</a>';
+  }
   var g = document.getElementById("grid");
   Object.keys(V).forEach(function (k) {
     if (k === slug) return;
     var x = V[k], a = document.createElement("a"), img = document.createElement("img"),
         box = document.createElement("div"), sm = document.createElement("small");
-    a.href = "?v=" + k + (q.get("c") ? "&c=" + encodeURIComponent(camp) : "");
+    a.href = "?v=" + k + (q.get("c") ? "&c=" + encodeURIComponent(camp) : "") + (fuerStudio ? "&k=studio" : "");
     img.src = CDN + "/" + x.g + "/thumbnail.jpg";
     img.alt = ""; img.loading = "lazy";
     sm.textContent = (x.h ? "Kurzvideo · " : "Video · ") + x.d + " Min.";
