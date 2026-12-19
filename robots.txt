@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+
+# KI-Suchen dürfen lesen und zitieren (Suche, nicht Training)
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Claude-SearchBot
+Allow: /
+
+Sitemap: https://iri-filler.de/sitemap.xml
